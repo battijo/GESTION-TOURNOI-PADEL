@@ -1,0 +1,22 @@
+4194:          const rankFound = finalRanking.find(r => r.rank !== 9999 && r.isAcquired && isTeamMatch(r.team, globalSearch));
+4207:  }, [globalSearch, activeTab, matches, teams, finalRanking]);
+4412:  const finalRanking = useMemo(() => {
+4693:    const rankEntry = finalRanking.find(r => r.team?.id === teamId);
+4699:    if (isSpectator || bracketFormat !== 'poules' || poules.length !== 2 || finalRanking.length === 0) return;
+4713:              const rankingList = finalRanking.filter(r => poule.teamIds.includes(r.team?.id)).sort((a,b) => (a.pouleRank || a.rank) - (b.pouleRank || b.rank));
+4740:              const rankingList = finalRanking.filter(r => poule.teamIds.includes(r.team?.id)).sort((a,b) => (a.pouleRank || a.rank) - (b.pouleRank || b.rank));
+4789:  }, [finalRanking, poules, bracketFormat, isSpectator, setMatches]);
+4930:    const rankEntry = finalRanking.find(r => r.team?.id === teamId);
+7175:                          const pouleRanking = finalRanking.filter(r => r.team && poule.teamIds.includes(r.team.id)).sort((a,b) => (a.pouleRank || a.rank) - (b.pouleRank || b.rank));
+7456:                  {!finalRanking.some(r => r.rank !== 9999 && r.isAcquired) ? (
+7516:                              title={finalRanking.find(r => r.rank === 2)?.team?.name || '-'}
+7519:                                const team = finalRanking.find(r => r.rank === 2)?.team;
+7526:                                  const name = finalRanking.find(r => r.rank === 2)?.team?.name || '-';
+7573:                              title={finalRanking.find(r => r.rank === 1)?.team?.name || '-'}
+7576:                                const team = finalRanking.find(r => r.rank === 1)?.team;
+7583:                                  const name = finalRanking.find(r => r.rank === 1)?.team?.name || '-';
+7628:                              title={finalRanking.find(r => r.rank === 3)?.team?.name || '-'}
+7631:                                const team = finalRanking.find(r => r.rank === 3)?.team;
+7638:                                  const name = finalRanking.find(r => r.rank === 3)?.team?.name || '-';
+7679:                        {finalRanking
+7682:                          const isExAequo = finalRanking.filter(r => r.rank === rank.rank).length > 1;

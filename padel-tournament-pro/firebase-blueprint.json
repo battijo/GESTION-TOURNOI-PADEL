@@ -1,0 +1,62 @@
+{
+  "entities": {
+    "Tournament": {
+      "title": "Tournament",
+      "description": "A Padel tournament containing all settings, teams, matches, and poules.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "type": { "type": "string" },
+        "category": { "type": "string" },
+        "numTeams": { "type": "number" },
+        "numSeeds": { "type": "number" },
+        "teams": { "type": "string", "description": "JSON stringified array of Team objects" },
+        "matches": { "type": "string", "description": "JSON stringified array of Match objects" },
+        "poules": { "type": "string", "description": "JSON stringified array of Poule objects" },
+        "isStarted": { "type": "boolean" },
+        "consolationFormat": { "type": "string" },
+        "adminId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "adminId"]
+    },
+    "Prediction": {
+      "title": "Prediction",
+      "description": "A match result prediction made by a spectator.",
+      "type": "object",
+      "properties": {
+        "matchId": { "type": "string" },
+        "voterId": { "type": "string" },
+        "voterName": { "type": "string" },
+        "votedTeamId": { "type": "string" },
+        "timestamp": { "type": "number" }
+      },
+      "required": ["matchId", "voterId", "voterName", "votedTeamId", "timestamp"]
+    },
+    "TeamProfile": {
+      "title": "TeamProfile",
+      "description": "A customized or AI generated nickname & description for a team.",
+      "type": "object",
+      "properties": {
+        "nickname": { "type": "string" },
+        "badge": { "type": "string" },
+        "description": { "type": "string" }
+      },
+      "required": ["nickname", "badge", "description"]
+    }
+  },
+  "firestore": {
+    "/tournaments/{tournamentId}": {
+      "schema": { "$ref": "#/entities/Tournament" },
+      "description": "Stores all tournaments."
+    },
+    "/tournaments/{tournamentId}/predictions/{predictionId}": {
+      "schema": { "$ref": "#/entities/Prediction" },
+      "description": "Stores all match predictions by tournament."
+    },
+    "/tournaments/{tournamentId}/profiles/{profileId}": {
+      "schema": { "$ref": "#/entities/TeamProfile" },
+      "description": "Stores all customized team profiles and nicknames."
+    }
+  }
+}

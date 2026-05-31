@@ -1,0 +1,6 @@
+{
+  "name": "Padel Tournament Pro",
+  "description": "Gestionnaire de tournois de Padel avec têtes de série protégées, tableaux de progression et matchs de classement.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

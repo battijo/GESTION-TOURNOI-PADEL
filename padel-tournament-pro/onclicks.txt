@@ -1,0 +1,495 @@
+2556-              </div>
+2557-            </div>
+2558-            <button 
+2559:              onClick={() => setIsMenuOpen(!isMenuOpen)}
+2560-              className="p-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors print:hidden lg:hidden"
+2561-              title={isMenuOpen ? "Masquer le menu" : "Afficher le menu"}
+2562-            >
+2563-              {isMenuOpen ? <ChevronUp className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+--
+2575-                {isStarted && (
+2576-                  <nav className="flex flex-wrap items-center gap-2 bg-indigo-50 dark:bg-indigo-900/20 p-1.5 rounded-2xl border border-indigo-100 dark:border-indigo-800/30 print:hidden">
+2577-                    <button 
+2578:                      onClick={() => setActiveTab('bracket')}
+2579-                      className={`px-5 py-2.5 rounded-xl text-sm font-bold transition-all duration-300 ${activeTab === 'bracket' ? 'bg-indigo-600 shadow-md text-white scale-100' : 'text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-800/50 scale-95 hover:scale-100'}`}
+2580-                    >
+2581-                      Tableau
+2582-                    </button>
+2583-                    <button 
+2584:                      onClick={() => setActiveTab('schedule')}
+2585-                      className={`px-5 py-2.5 rounded-xl text-sm font-bold transition-all duration-300 ${activeTab === 'schedule' ? 'bg-indigo-600 shadow-md text-white scale-100' : 'text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-800/50 scale-95 hover:scale-100'}`}
+2586-                    >
+2587-                      Ordre de Passage
+2588-                    </button>
+2589-                    <button 
+2590:                      onClick={() => setActiveTab('ranking')}
+2591-                      className={`px-5 py-2.5 rounded-xl text-sm font-bold transition-all duration-300 ${activeTab === 'ranking' ? 'bg-indigo-600 shadow-md text-white scale-100' : 'text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-800/50 scale-95 hover:scale-100'}`}
+2592-                    >
+2593-                      Classement
+2594-                    </button>
+2595-                    {!isSpectator && (
+2596-                      <button 
+2597:                        onClick={() => setActiveTab('config')}
+2598-                        className={`px-5 py-2.5 rounded-xl text-sm font-bold transition-all duration-300 ${activeTab === 'config' ? 'bg-indigo-600 shadow-md text-white scale-100' : 'text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-800/50 scale-95 hover:scale-100'}`}
+2599-                      >
+2600-                        Config
+2601-                      </button>
+--
+2605-                <div className="flex items-center gap-2 print:hidden">
+2606-                  {isStarted && !isSpectator && (
+2607-                    <button 
+2608:                      onClick={() => setIsTVMode(true)} 
+2609-                      className="p-2.5 rounded-xl text-indigo-500 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-900/30 transition-colors" 
+2610-                      title="Mode TV"
+2611-                    >
+2612-                      <MonitorPlay className="w-5 h-5" />
+--
+2614-                  )}
+2615-                  {deferredPrompt && !isSpectator && (
+2616-                    <button 
+2617:                      onClick={handleInstallClick} 
+2618-                      className="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-white text-sm font-bold rounded-xl shadow-sm transition-colors mr-2"
+2619-                    >
+2620-                      Installer l'App
+2621-                    </button>
+--
+2623-                  
+2624-                  {!isSpectator && (
+2625-                    <>
+2626:                      <button onClick={exportData} className="p-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" title="Exporter les données (JSON)">
+2627-                        <Download className="w-5 h-5" />
+2628-                      </button>
+2629-                      <label className="p-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer" title="Importer des données (JSON, TXT, CSV)">
+2630-                        <Upload className="w-5 h-5" />
+2631-                        <input type="file" accept=".json,.txt,.csv" onChange={importData} className="hidden" />
+2632-                      </label>
+2633:                      <button onClick={() => setShowResetConfirm(true)} className="p-2.5 rounded-xl text-red-500 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors" title="Réinitialiser le tournoi">
+2634-                        <Trash2 className="w-5 h-5" />
+2635-                      </button>
+2636-                    </>
+2637-                  )}
+2638-                  
+2639:                  <button onClick={() => window.print()} className="p-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" title="Imprimer / Exporter PDF">
+2640-                    <Printer className="w-5 h-5" />
+2641-                  </button>
+2642:                  <button onClick={() => setIsDark(!isDark)} className="p-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" title="Mode Sombre">
+2643-                    {isDark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
+2644-                  </button>
+2645-                  {isStarted && (activeTab === 'bracket' || activeTab === 'ranking') && (
+2646-                    <button 
+2647:                      onClick={() => exportToImage(activeTab === 'bracket' ? 'bracket-view' : 'podium-view', `Tournoi-${activeTab}`)} 
+2648-                      disabled={isExporting}
+2649-                      className="p-2.5 rounded-xl text-emerald-500 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-900/30 transition-colors disabled:opacity-50" 
+2650-                      title="Exporter en image (WhatsApp)"
+2651-                    >
+--
+2656-                  {/* Cloud Sync / Share Button */}
+2657-                  {(tournamentId || !isSpectator) && (
+2658-                    <button 
+2659:                      onClick={() => tournamentId ? setShowShareModal(true) : createCloudTournament()}
+2660-                      className={`p-2.5 rounded-xl transition-colors flex items-center gap-2 ${tournamentId ? 'text-indigo-500 bg-indigo-50 dark:text-indigo-400 dark:bg-indigo-900/30' : 'text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800'}`}
+2661-                      title={tournamentId ? "Partager le tournoi" : "Activer le Live Scoring"}
+2662-                    >
+2663-                      {isSyncing ? (
+--
+2672-                  
+2673-                  {/* Auth Button */}
+2674-                  <button 
+2675:                    onClick={currentUser ? handleLogout : handleLogin}
+2676-                    className="p-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+2677-                    title={currentUser ? "Se déconnecter" : "Se connecter"}
+2678-                  >
+2679-                    {currentUser ? <LogOut className="w-5 h-5" /> : <Users className="w-5 h-5" />}
+--
+2829-                                    <span className="text-xs font-bold text-slate-600 dark:text-slate-300">TDS {seed}</span>
+2830-                                  </div>
+2831-                                  <div className="flex gap-0.5">
+2832:                                    <button onClick={() => moveSeed('top', idx, 'up')} disabled={idx === 0} className="p-1 text-slate-400 hover:text-indigo-600 disabled:opacity-30"><ChevronUp className="w-4 h-4"/></button>
+2833:                                    <button onClick={() => moveSeed('top', idx, 'down')} disabled={idx === seedPlacement.top.length - 1} className="p-1 text-slate-400 hover:text-indigo-600 disabled:opacity-30"><ChevronDown className="w-4 h-4"/></button>
+2834:                                    <button onClick={() => switchHalf('top', idx)} className="p-1 text-slate-400 hover:text-indigo-600" title="Déplacer vers le bas"><ArrowRight className="w-4 h-4"/></button>
+2835:                                    <button onClick={() => swapSeeds('top', idx)} className="p-1 text-slate-400 hover:text-indigo-600" title="Intervertir avec le bas"><ArrowLeftRight className="w-4 h-4"/></button>
+2836-                                  </div>
+2837-                                </div>
+2838-                              ))}
+2839-                              {seedPlacement.top.length === 0 && <div className="text-xs text-slate-400 italic text-center py-2">Aucune tête de série</div>}
+--
+2850-                              {seedPlacement.bottom.map((seed, idx) => (
+2851-                                <div key={seed} className="flex items-center justify-between bg-slate-50 dark:bg-slate-800 p-2 rounded-lg border border-slate-100 dark:border-slate-700">
+2852-                                  <div className="flex gap-0.5">
+2853:                                    <button onClick={() => switchHalf('bottom', idx)} className="p-1 text-slate-400 hover:text-indigo-600" title="Déplacer vers le haut"><ArrowLeft className="w-4 h-4"/></button>
+2854:                                    <button onClick={() => swapSeeds('bottom', idx)} className="p-1 text-slate-400 hover:text-indigo-600" title="Intervertir avec le haut"><ArrowLeftRight className="w-4 h-4"/></button>
+2855:                                    <button onClick={() => moveSeed('bottom', idx, 'up')} disabled={idx === 0} className="p-1 text-slate-400 hover:text-indigo-600 disabled:opacity-30"><ChevronUp className="w-4 h-4"/></button>
+2856:                                    <button onClick={() => moveSeed('bottom', idx, 'down')} disabled={idx === seedPlacement.bottom.length - 1} className="p-1 text-slate-400 hover:text-indigo-600 disabled:opacity-30"><ChevronDown className="w-4 h-4"/></button>
+2857-                                  </div>
+2858-                                  <div className="flex items-center gap-2">
+2859-                                    <span className="text-xs font-bold text-slate-600 dark:text-slate-300">TDS {seed}</span>
+2860-                                    <span className="w-6 h-6 flex items-center justify-center bg-amber-400 text-white text-[10px] font-black rounded-full">{seed}</span>
+--
+2929-                    )}
+2930-
+2931-                    <button 
+2932:                      onClick={handleGenerateTeams}
+2933-                      className="w-full py-4 bg-gradient-to-r from-slate-800 to-slate-900 text-white rounded-2xl font-bold hover:from-slate-900 hover:to-black transition-all shadow-lg shadow-slate-900/20 flex items-center justify-center gap-3 transform hover:scale-[1.02]"
+2934-                    >
+2935-                      <Plus className="w-5 h-5" />
+2936-                      Générer la liste
+--
+2944-                    <h3 className="text-2xl font-black mb-2 relative z-10">Prêt à commencer ?</h3>
+2945-                    <p className="text-emerald-50 text-sm mb-8 font-medium relative z-10">Vérifiez la liste des équipes à droite avant de lancer le tableau.</p>
+2946-                    <button 
+2947:                      onClick={startTournament}
+2948-                      className="w-full py-4 bg-white dark:bg-slate-800 text-emerald-600 dark:text-emerald-400 rounded-2xl font-black hover:bg-emerald-50 dark:hover:bg-slate-700 transition-all shadow-lg flex items-center justify-center gap-3 transform hover:scale-[1.02] relative z-10"
+2949-                    >
+2950-                      <Play className="w-6 h-6 fill-current" />
+2951-                      Lancer le Tournoi
+--
+3051-                </div>
+3052-                {!isSpectator && manualScheduleOrder && (
+3053-                  <button
+3054:                    onClick={() => setManualScheduleOrder(null)}
+3055-                    className="px-4 py-2 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-sm font-bold rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700transition-colors flex items-center gap-2 self-start sm:self-center"
+3056-                  >
+3057-                    <RefreshCcw className="w-4 h-4" />
+3058-                    Réinitialiser l'ordre
+--
+3081-                      return (
+3082-                        <div 
+3083-                          key={match.id} 
+3084:                          onClick={() => !isBye && handleMatchClick(match)}
+3085-                          className={`bg-white dark:bg-slate-900 rounded-3xl p-6 shadow-md border transition-all duration-300 relative overflow-hidden ${isBye ? 'opacity-50 grayscale cursor-not-allowed' : 'hover:shadow-xl hover:scale-[1.02] cursor-pointer'} ${isAutomated ? 'border-amber-300 dark:border-amber-500/30' : ''} ${match.winnerId ? 'border-emerald-300 dark:border-emerald-500/30' : 'border-slate-200 dark:border-slate-800'}`}
+3086-                        >
+3087-                          {/* Round Indicator */}
+3088-                          <div className="absolute left-0 top-0 bottom-0 w-1 bg-amber-500 opacity-20" />
+--
+3114-                                  </div>
+3115-                                )}
+3116-                                {!isSpectator && !isBye && (
+3117:                                  <div className="flex items-center justify-end gap-1 mt-1 bg-white dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 p-0.5" onClick={(e) => e.stopPropagation()}>
+3118-                                    <button 
+3119:                                      onClick={(e) => { e.stopPropagation(); moveMatchList(match.id, 'up'); }}
+3120-                                      className="p-1 hover:bg-slate-100 dark:hover:bg-slate-700 rounded text-slate-500 transition-colors"
+3121-                                      title="Monter ce match"
+3122-                                    >
+3123-                                      <ArrowUp className="w-4 h-4" />
+3124-                                    </button>
+3125-                                    <button 
+3126:                                      onClick={(e) => { e.stopPropagation(); moveMatchList(match.id, 'down'); }}
+3127-                                      className="p-1 hover:bg-slate-100 dark:hover:bg-slate-700 rounded text-slate-500 transition-colors"
+3128-                                      title="Descendre ce match"
+3129-                                    >
+3130-                                      <ArrowDown className="w-4 h-4" />
+--
+3267-                                    </div>
+3268-                                  )}
+3269-                                  <div 
+3270:                                    onClick={() => !isBye && handleMatchClick(match)}
+3271-                                    className={`bg-white dark:bg-slate-800 rounded-2xl shadow-md hover:shadow-lg border transition-all duration-300 overflow-hidden ${isBye ? 'opacity-50 grayscale cursor-not-allowed' : 'cursor-pointer'} ${isAutomated ? 'border-amber-300 dark:border-amber-500/50 shadow-amber-100/50 dark:shadow-none' : match.winnerId ? 'border-emerald-300 dark:border-emerald-500/50 shadow-emerald-100/50 dark:shadow-none' : 'border-slate-200 dark:border-slate-700 hover:border-emerald-400 dark:hover:border-emerald-500'}`}
+3272-                                  >
+3273-                                    {(match.time || match.court) && (
+3274-                                      <div className="bg-slate-800 dark:bg-slate-700 text-white px-3 py-1.5 flex items-center justify-center gap-2 border-b border-slate-700 dark:border-slate-600">
+--
+3286-                                    )}
+3287-                                {/* Team 1 */}
+3288-                                <div 
+3289:                                  onClick={(e) => {
+3290-                                    if (team1) {
+3291-                                      e.stopPropagation();
+3292-                                      handleMatchClick(match);
+3293-                                    }
+--
+3323-
+3324-                                {/* Team 2 */}
+3325-                                <div 
+3326:                                  onClick={(e) => {
+3327-                                    if (team2) {
+3328-                                      e.stopPropagation();
+3329-                                      handleMatchClick(match);
+3330-                                    }
+--
+3402-                    </div>
+3403-                    {has5TeamBracket && hasSelectedBye && consolationFormat === 'barrage' && (
+3404-                      <button
+3405:                        onClick={() => {
+3406-                          const realR0Matches = matches.filter(m => m.type === 'main' && m.round === 0 && !(m.score === 'BYE' && !m.team1Id && !m.team2Id));
+3407-                          const allFinished = realR0Matches.every(m => m.winnerId);
+3408-                          if (!allFinished) {
+3409-                            alert("Veuillez terminer tous les matchs du premier tour avant de modifier l'équipe exemptée.");
+--
+3485-                                          </div>
+3486-                                        )}
+3487-                                        <div 
+3488:                                          onClick={() => !isBye && handleMatchClick(match)}
+3489-                                          className={`bg-white dark:bg-slate-800 rounded-2xl shadow-md hover:shadow-lg border transition-all duration-300 overflow-hidden ${isBye ? 'opacity-50 grayscale cursor-not-allowed' : 'cursor-pointer'} ${isAutomated ? 'border-amber-300 dark:border-amber-500/50 shadow-amber-100/50 dark:shadow-none' : match.winnerId ? 'border-amber-300 dark:border-amber-500/50 shadow-amber-100/50 dark:shadow-none' : 'border-slate-200 dark:border-slate-700 hover:border-amber-400 dark:hover:border-amber-500'}`}
+3490-                                        >
+3491-                                          {(match.time || match.court) && (
+3492-                                            <div className="bg-slate-800 dark:bg-slate-700 text-white px-3 py-1.5 flex items-center justify-center gap-2 border-b border-slate-700 dark:border-slate-600">
+--
+3504-                                          )}
+3505-                                      {/* Team 1 */}
+3506-                                      <div 
+3507:                                        onClick={(e) => {
+3508-                                          if (team1) {
+3509-                                            e.stopPropagation();
+3510-                                            handleMatchClick(match);
+3511-                                          }
+--
+3537-
+3538-                                      {/* Team 2 */}
+3539-                                      <div 
+3540:                                        onClick={(e) => {
+3541-                                          if (team2) {
+3542-                                            e.stopPropagation();
+3543-                                            handleMatchClick(match);
+3544-                                          }
+--
+3685-                                </div>
+3686-                                <div className="mt-4 flex justify-between items-center">
+3687-                                  <span className="text-xs font-bold text-slate-400 dark:text-slate-500">{match.score || ''}</span>
+3688:                                  <button onClick={() => handleMatchClick(match)} className="text-sm font-bold text-amber-600 dark:text-amber-500 hover:text-amber-700 dark:hover:text-amber-400">Saisir le score</button>
+3689-                                </div>
+3690-                              </div>
+3691-                            );
+3692-                          })}
+--
+3988-                </div>
+3989-
+3990-                <button 
+3991:                  onClick={() => setShowResetConfirm(true)}
+3992-                  className="mt-16 w-full py-5 bg-slate-50 dark:bg-slate-800/50 text-slate-400 dark:text-slate-500 rounded-3xl font-bold hover:bg-red-50 dark:hover:bg-red-900/20 hover:text-red-500 dark:hover:text-red-400 transition-all flex items-center justify-center gap-3 border border-slate-100 dark:border-slate-700 hover:border-red-200 dark:hover:border-red-800"
+3993-                >
+3994-                  <Trash2 className="w-5 h-5" />
+3995-                  Réinitialiser la Compétition
+--
+4040-                {byeSelectionState.losers.map(team => (
+4041-                  <button
+4042-                    key={team.id}
+4043:                    onClick={() => handleSelectBye(team.id)}
+4044-                    className="w-full text-left p-4 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-indigo-500 hover:bg-indigo-50 dark:hover:bg-slate-700 transition-colors flex items-center justify-between group"
+4045-                  >
+4046-                    <div>
+4047-                      <div className="font-bold text-slate-800 dark:text-white">{team.name}</div>
+--
+4064-            animate={{ opacity: 1 }}
+4065-            exit={{ opacity: 0 }}
+4066-            className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/80 backdrop-blur-sm print:hidden"
+4067:            onClick={() => setExportedImage(null)}
+4068-          >
+4069-            <motion.div
+4070-              initial={{ scale: 0.9, opacity: 0 }}
+4071-              animate={{ scale: 1, opacity: 1 }}
+4072-              exit={{ scale: 0.9, opacity: 0 }}
+4073-              className="bg-white dark:bg-slate-900 p-6 rounded-3xl shadow-2xl max-w-4xl w-full max-h-[90vh] flex flex-col"
+4074:              onClick={e => e.stopPropagation()}
+4075-            >
+4076-              <div className="flex justify-between items-center mb-4">
+4077-                <h3 className="text-xl font-bold text-slate-800 dark:text-white">Image générée</h3>
+4078:                <button onClick={() => setExportedImage(null)} className="p-2 bg-slate-100 dark:bg-slate-800 rounded-full text-slate-500 hover:text-slate-700 dark:hover:text-slate-300">
+4079-                  <X className="w-6 h-6" />
+4080-                </button>
+4081-              </div>
+4082-              
+--
+4090-                  Sur certains appareils, le bouton de téléchargement peut ne pas fonctionner.
+4091-                </p>
+4092-                <button
+4093:                  onClick={() => {
+4094-                    const link = document.createElement('a');
+4095-                    link.download = `Tournoi-${new Date().toISOString().split('T')[0]}.png`;
+4096-                    link.href = exportedImage;
+4097-                    document.body.appendChild(link);
+--
+4126-            >
+4127-              <div className="p-6 border-b border-slate-100 dark:border-slate-700 flex items-center justify-between bg-slate-50 dark:bg-slate-800/50">
+4128-                <h3 className="text-xl font-black text-slate-800 dark:text-slate-100">Saisir le Résultat</h3>
+4129:                <button onClick={() => setScoreModalMatch(null)} className="p-2 text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-xl transition-colors">
+4130-                  <X className="w-5 h-5" />
+4131-                </button>
+4132-              </div>
+4133-              
+--
+4135-                {scoreModalMatch.type !== 'poule' && (
+4136-                  <div className="flex gap-2 mb-2 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl">
+4137-                    <button
+4138:                      onClick={() => setScoreMode('manual')}
+4139-                      className={`flex-1 py-2 text-sm font-bold rounded-lg transition-all ${scoreMode === 'manual' ? 'bg-white dark:bg-slate-700 shadow-sm text-indigo-600 dark:text-indigo-400' : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'}`}
+4140-                    >
+4141-                      Résultat Final
+4142-                    </button>
+4143-                    <button
+4144:                      onClick={() => setScoreMode('live')}
+4145-                      className={`flex-1 py-2 text-sm font-bold rounded-lg transition-all ${scoreMode === 'live' ? 'bg-white dark:bg-slate-700 shadow-sm text-emerald-600 dark:text-emerald-400' : 'text-slate-500 hover:text-slate-700 dark:hover:text-slate-300'}`}
+4146-                    >
+4147-                      Live Score
+4148-                    </button>
+--
+4184-                          return (
+4185-                            <button
+4186-                              key={team.id}
+4187:                              onClick={() => setWinnerInput(winnerInput === team.id ? null : team.id)}
+4188-                              className={`w-full p-3 rounded-xl border-2 text-left transition-all flex items-center gap-3 ${isSelected ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-900/20' : 'border-slate-100 dark:border-slate-700 hover:border-emerald-200 dark:hover:border-emerald-700'}`}
+4189-                            >
+4190-                              <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${isSelected ? 'border-emerald-500' : 'border-slate-300 dark:border-slate-600'}`}>
+4191-                                {isSelected && <div className="w-2.5 h-2.5 rounded-full bg-emerald-500" />}
+--
+4236-                          <div className="flex-shrink-0 sm:w-1/3 flex">
+4237-                            {scoreModalMatch.score === 'Double Forfait' ? (
+4238-                              <button
+4239:                                onClick={() => {
+4240-                                  updateMatchResult(scoreModalMatch.id, null, '', timeInput, courtInput);
+4241-                                  setScoreModalMatch(null);
+4242-                                }}
+4243-                                className="w-full flex items-center justify-center gap-2 p-4 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 rounded-2xl font-bold hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors border border-slate-200 dark:border-slate-700"
+--
+4248-                              </button>
+4249-                            ) : (
+4250-                              <button
+4251:                                onClick={() => {
+4252-                                  updateMatchResult(scoreModalMatch.id, null, 'Double Forfait', timeInput, courtInput);
+4253-                                  setScoreModalMatch(null);
+4254-                                }}
+4255-                                className="w-full flex items-center justify-center gap-2 p-4 bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 rounded-2xl font-bold hover:bg-red-100 dark:hover:bg-red-900/40 transition-colors border border-red-200 dark:border-red-800/30"
+--
+4291-                            <div className="flex flex-col items-center">
+4292-                              <span className="text-[10px] font-bold text-slate-400 uppercase mb-2">Sets</span>
+4293-                              <div className="flex items-center gap-1 bg-white dark:bg-slate-900 rounded-xl p-1 shadow-sm border border-slate-200 dark:border-slate-700">
+4294:                                <button onClick={() => adjustSet(teamKey as 'team1' | 'team2', -1)} className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400 font-bold">-</button>
+4295-                                <span className="w-6 text-center font-mono font-bold text-lg text-slate-800 dark:text-slate-200">{data.sets}</span>
+4296:                                <button onClick={() => adjustSet(teamKey as 'team1' | 'team2', 1)} className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400 font-bold">+</button>
+4297-                              </div>
+4298-                            </div>
+4299-                            <div className="flex flex-col items-center">
+4300-                              <span className="text-[10px] font-bold text-slate-400 uppercase mb-2">Jeux</span>
+4301-                              <div className="flex items-center gap-1 bg-white dark:bg-slate-900 rounded-xl p-1 shadow-sm border border-slate-200 dark:border-slate-700">
+4302:                                <button onClick={() => adjustGame(teamKey as 'team1' | 'team2', -1)} className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400 font-bold">-</button>
+4303-                                <span className="w-6 text-center font-mono font-bold text-lg text-slate-800 dark:text-slate-200">{data.games}</span>
+4304:                                <button onClick={() => adjustGame(teamKey as 'team1' | 'team2', 1)} className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400 font-bold">+</button>
+4305-                              </div>
+4306-                            </div>
+4307-                            <div className="flex flex-col items-center">
+4308-                              <span className="text-[10px] font-bold text-amber-500 uppercase mb-2">Points</span>
+4309-                              <div className="flex items-center gap-1 bg-amber-50 dark:bg-amber-900/20 rounded-xl p-1 shadow-sm border border-amber-200 dark:border-amber-800/30">
+4310:                                <button onClick={() => adjustPoint(teamKey as 'team1' | 'team2', -1)} className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-amber-100 dark:hover:bg-amber-800/50 text-amber-700 dark:text-amber-400 font-bold">-</button>
+4311-                                <span className="w-8 text-center font-mono font-black text-xl text-amber-600 dark:text-amber-400">
+4312-                                  {liveScoreState.team1.points === '40' && liveScoreState.team2.points === '40' ? '40' : data.points}
+4313-                                </span>
+4314:                                <button onClick={() => adjustPoint(teamKey as 'team1' | 'team2', 1)} className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-amber-100 dark:hover:bg-amber-800/50 text-amber-700 dark:text-amber-400 font-bold">+</button>
+4315-                              </div>
+4316-                            </div>
+4317-                          </div>
+4318-                        </div>
+--
+4324-
+4325-              <div className="p-6 border-t border-slate-100 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 flex gap-4">
+4326-                <button 
+4327:                  onClick={() => setScoreModalMatch(null)}
+4328-                  className="flex-1 py-4 bg-white dark:bg-slate-700 text-slate-600 dark:text-slate-300 rounded-2xl font-bold hover:bg-slate-100 dark:hover:bg-slate-600 transition-colors border border-slate-200 dark:border-slate-600"
+4329-                >
+4330-                  Annuler
+4331-                </button>
+4332-                {scoreMode === 'live' ? (
+4333-                  <div className="flex gap-2 flex-1">
+4334-                    <button 
+4335:                      onClick={() => {
+4336-                        updateLiveScore(scoreModalMatch.id, undefined);
+4337-                        setScoreModalMatch(null);
+4338-                      }}
+4339-                      className="flex-1 py-4 bg-red-100 text-red-600 rounded-2xl font-bold hover:bg-red-200 transition-colors"
+--
+4341-                      Arrêter
+4342-                    </button>
+4343-                    <button 
+4344:                      onClick={() => {
+4345-                        updateLiveScore(scoreModalMatch.id, liveScoreState);
+4346-                        setScoreModalMatch(null);
+4347-                      }}
+4348-                      className="flex-1 py-4 bg-emerald-500 text-white rounded-2xl font-black hover:bg-emerald-600 transition-colors"
+--
+4352-                  </div>
+4353-                ) : (
+4354-                  <button 
+4355:                    onClick={() => submitScore(true)}
+4356-                    disabled={!isScoreValid}
+4357-                    className="flex-1 py-4 bg-gradient-to-r from-emerald-500 to-teal-500 text-white rounded-2xl font-black hover:shadow-lg hover:shadow-emerald-500/30 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+4358-                  >
+4359-                    Terminer
+--
+4373-            animate={{ opacity: 1 }}
+4374-            exit={{ opacity: 0 }}
+4375-            className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+4376:            onClick={() => setShowResetConfirm(false)}
+4377-          >
+4378-            <motion.div 
+4379-              initial={{ scale: 0.95, opacity: 0, y: 20 }}
+4380-              animate={{ scale: 1, opacity: 1, y: 0 }}
+4381-              exit={{ scale: 0.95, opacity: 0, y: 20 }}
+4382:              onClick={(e) => e.stopPropagation()}
+4383-              className="bg-white dark:bg-slate-800 rounded-3xl shadow-2xl w-full max-w-md overflow-hidden border border-slate-200 dark:border-slate-700"
+4384-            >
+4385-              <div className="p-8 text-center">
+4386-                <div className="w-16 h-16 bg-red-100 dark:bg-red-900/30 rounded-full flex items-center justify-center mx-auto mb-6">
+--
+4393-              </div>
+4394-              <div className="p-6 border-t border-slate-100 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 flex gap-4">
+4395-                <button 
+4396:                  onClick={() => setShowResetConfirm(false)}
+4397-                  className="flex-1 py-4 bg-white dark:bg-slate-700 text-slate-600 dark:text-slate-300 rounded-2xl font-bold hover:bg-slate-100 dark:hover:bg-slate-600 transition-colors border border-slate-200 dark:border-slate-600"
+4398-                >
+4399-                  Annuler
+4400-                </button>
+4401-                <button 
+4402:                  onClick={() => {
+4403-                    resetTournament();
+4404-                    setShowResetConfirm(false);
+4405-                  }}
+4406-                  className="flex-1 py-4 bg-red-500 text-white rounded-2xl font-black hover:bg-red-600 transition-colors shadow-lg shadow-red-500/30"
+--
+4439-                </div>
+4440-              </div>
+4441-              <button 
+4442:                onClick={() => setIsTVMode(false)}
+4443-                className="p-4 bg-slate-800 hover:bg-slate-700 rounded-2xl transition-colors text-slate-300"
+4444-              >
+4445-                <X className="w-8 h-8" />
+4446-              </button>
+--
+4517-            animate={{ opacity: 1 }}
+4518-            exit={{ opacity: 0 }}
+4519-            className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[150] flex items-center justify-center p-4 print:hidden"
+4520:            onClick={() => setShowShareModal(false)}
+4521-          >
+4522-            <motion.div 
+4523-              initial={{ scale: 0.95, opacity: 0, y: 20 }}
+4524-              animate={{ scale: 1, opacity: 1, y: 0 }}
+4525-              exit={{ scale: 0.95, opacity: 0, y: 20 }}
+4526:              onClick={(e) => e.stopPropagation()}
+4527-              className="bg-white dark:bg-slate-800 rounded-3xl shadow-2xl w-full max-w-md overflow-hidden border border-slate-200 dark:border-slate-700"
+4528-            >
+4529-              <div className="p-6 border-b border-slate-100 dark:border-slate-700 flex justify-between items-center bg-slate-50 dark:bg-slate-800/50">
+4530-                <h3 className="text-xl font-black text-slate-800 dark:text-slate-100 flex items-center gap-2">
+--
+4532-                  Partager le Live Score
+4533-                </h3>
+4534-                <button 
+4535:                  onClick={() => setShowShareModal(false)}
+4536-                  className="p-2 hover:bg-slate-200 dark:hover:bg-slate-700 rounded-xl transition-colors text-slate-500 dark:text-slate-400"
+4537-                >
+4538-                  <X className="w-5 h-5" />
+4539-                </button>
+--
+4565-                      className="flex-1 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2 text-sm text-slate-600 dark:text-slate-400 font-mono focus:outline-none overflow-hidden text-ellipsis"
+4566-                    />
+4567-                    <button 
+4568:                      onClick={() => {
+4569-                        navigator.clipboard.writeText(`${window.location.origin.replace('ais-dev-', 'ais-pre-')}${window.location.pathname}?t=${tournamentId}`);
+4570-                        alert('Lien spectateur copié !');
+4571-                      }}
+4572-                      className="p-2 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 rounded-xl hover:bg-indigo-200 dark:hover:bg-indigo-900/50 transition-colors"
+--
+4587-                      className="flex-1 bg-amber-50 dark:bg-amber-900/10 border border-amber-200 dark:border-amber-900/30 rounded-xl px-4 py-2 text-sm text-amber-700 dark:text-amber-500 font-mono focus:outline-none overflow-hidden text-ellipsis"
+4588-                    />
+4589-                    <button 
+4590:                      onClick={() => {
+4591-                        navigator.clipboard.writeText(`${window.location.origin.replace('ais-dev-', 'ais-pre-')}${window.location.pathname}`);
+4592-                        alert('Lien accès total copié !');
+4593-                      }}
+4594-                      className="p-2 bg-amber-100 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 rounded-xl hover:bg-amber-200 dark:hover:bg-amber-900/50 transition-colors"

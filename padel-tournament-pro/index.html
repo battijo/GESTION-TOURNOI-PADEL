@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <script>
+      // Diagnostic error reporter for mobile
+      window.onerror = function(msg, url, lineNo, columnNo, error) {
+        var div = document.createElement('div');
+        div.style.position = 'fixed';
+        div.style.top = '0';
+        div.style.left = '0';
+        div.style.width = '100%';
+        div.style.background = '#ef4444';
+        div.style.color = 'white';
+        div.style.zIndex = '999999';
+        div.style.padding = '10px';
+        div.style.fontSize = '12px';
+        div.style.fontFamily = 'monospace';
+        div.innerHTML = '<strong>Browser Error:</strong> ' + msg + '<br>@ ' + (url ? url.split('/').pop() : 'unknown') + ':' + lineNo;
+        if (error && error.stack) {
+           div.innerHTML += '<br><small>' + error.stack.substring(0, 100) + '...</small>';
+        }
+        document.body.appendChild(div);
+        return false;
+      };
+
+      // Force immediate unregistration of any stale Service Worker and clear Cache Storage
+      try {
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.getRegistrations().then(function(registrations) {
+            for (let registration of registrations) {
+              registration.unregister().catch(function(){});
+            }
+          }).catch(function(){});
+        }
+        if ('caches' in window) {
+          caches.keys().then(function(keys) {
+            keys.forEach(function(key) {
+              caches.delete(key).catch(function(){});
+            });
+          }).catch(function(){});
+        }
+      } catch (e) {
+        console.warn('SW/Cache cleanup failed', e);
+      }
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#f59e0b" />
+    <meta name="description" content="Gérez vos tournois de Padel facilement" />
+    <link rel="icon" type="image/png" href="https://i.postimg.cc/sx5b5hmt/20260324_103330.png" />
+    <link rel="apple-touch-icon" href="https://i.postimg.cc/sx5b5hmt/20260324_103330.png" />
+    <title>Padel Tournament Manager</title>
+  </head>
+  <body>
+    <div id="root">
+      <div style="font-family: sans-serif; padding: 40px; text-align: center; color: #666;">
+        Chargement de l'application...
+        <br><br>
+        <button onclick="localStorage.clear(); sessionStorage.clear(); location.reload();" style="padding: 5px 10px; font-size: 10px;">Réinitialiser si bloqué</button>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

@@ -1,0 +1,54 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&display=swap');
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --font-cinzel: "Cinzel", serif;
+  --font-playfair: "Playfair Display", serif;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@media print {
+  @page {
+    size: landscape;
+    margin: 5mm;
+  }
+  body {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .overflow-x-auto {
+    overflow: visible !important;
+  }
+  .print\:hidden {
+    display: none !important;
+  }
+  
+  /* Force fit to page */
+  .bracket-container {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+}
+
+@utility hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.animate-\\[shimmer_2s_infinite\\] {
+  animation: shimmer 2s infinite linear;
+}
+
+@utility transform-style-3d {
+  transform-style: preserve-3d;
+}

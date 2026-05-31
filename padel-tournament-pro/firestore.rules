@@ -1,0 +1,109 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: tournaments
+    // Document ID: auto-generated
+    // Fields:
+    //   - name: string (required, length < 100)
+    //   - type: string (required)
+    //   - category: string (required)
+    //   - numTeams: number (required)
+    //   - numSeeds: number (required)
+    //   - teams: string (required, JSON stringified array, length < 100000)
+    //   - matches: string (required, JSON stringified array, length < 500000)
+    //   - poules: string (required, JSON stringified array, length < 100000)
+    //   - isStarted: boolean (required)
+    //   - consolationFormat: string (required)
+    //   - adminId: string (required, immutable)
+    //   - createdAt: timestamp (required, immutable)
+    //
+    // ===============================================================
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function validStringLength(field, minLen, maxLen) {
+      return request.resource.data[field] is string &&
+        request.resource.data[field].size() >= minLen &&
+        request.resource.data[field].size() <= maxLen;
+    }
+
+    function adminIdUnchanged() {
+      return !('adminId' in request.resource.data) ||
+        request.resource.data.adminId == request.auth.uid;
+    }
+
+    function adminIdNotModified() {
+      return !('adminId' in request.resource.data) ||
+        request.resource.data.adminId == resource.data.adminId;
+    }
+    
+    function createdAtNotModified() {
+      return !('createdAt' in request.resource.data) ||
+        request.resource.data.createdAt == resource.data.createdAt;
+    }
+
+    // Domain Validators
+    function isValidTournament(data) {
+      return hasRequiredFields(['name', 'adminId', 'teams', 'matches', 'poules', 'isStarted']) &&
+             request.resource.data.name is string &&
+             request.resource.data.name.size() <= 200 &&
+             request.resource.data.teams is string &&
+             request.resource.data.teams.size() <= 500000 &&
+             request.resource.data.matches is string &&
+             request.resource.data.matches.size() <= 1000000 &&
+             request.resource.data.poules is string &&
+             request.resource.data.poules.size() <= 500000 &&
+             data.isStarted is bool;
+    }
+
+    match /tournaments/{tournamentId} {
+      // Anyone can read a tournament to view live scores
+      allow read: if true;
+      
+      // Only authenticated users can create a tournament, and they must be the admin
+      allow create: if isAuthenticated() && 
+                    isValidTournament(request.resource.data) && 
+                    request.resource.data.adminId == request.auth.uid;
+                    
+      // Allow update if the data is valid and critical fields are unchanged
+      allow update: if isValidTournament(request.resource.data) && 
+                    request.resource.data.adminId == resource.data.adminId &&
+                    createdAtNotModified();
+                    
+      // Only the admin can delete their tournament
+      allow delete: if isAuthenticated() && isOwner(resource.data.adminId);
+    }
+
+    match /tournaments/{tournamentId}/emojis/{emojiId} {
+      // Anyone can send and read emojis (live interactions)
+      allow read, create: if true;
+    }
+
+    match /tournaments/{tournamentId}/predictions/{predictionId} {
+      // Anyone can read and vote (write/update) on predictions
+      allow read, write: if true;
+    }
+
+    match /tournaments/{tournamentId}/profiles/{profileId} {
+      // Anyone can read and configure (write/update) team profiles (nicknames, badges)
+      allow read, write: if true;
+    }
+  }
+}
